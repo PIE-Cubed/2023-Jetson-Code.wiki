@@ -54,7 +54,7 @@
 </br>
 
 <h2>
-    Finish:
+    Finish
 </h2>
 <p>
     Congratulations! Your Jetson Nano should now be set up to run all April Tags detection.
