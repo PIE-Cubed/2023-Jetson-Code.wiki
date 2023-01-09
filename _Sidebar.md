@@ -10,13 +10,13 @@
         <li><a href="https://github.com/PIE-Cubed/2023-Jetson-Code/wiki/Install#----how-to-install-on-linux">Linux</a></li>
         <li><a href="https://github.com/PIE-Cubed/2023-Jetson-Code/wiki/Install#----how-to-install-on-windows">Windows</a></li>
     </ul>
-    <li><a href="">Package Overview</a></li>
+    <li><a href="https://github.com/PIE-Cubed/2023-Jetson-Code/wiki/Packages#----package-overview">Package Overview</a></li>
     <ul>
-        <li><a href="">OpenCV Python</a></li>
-        <li><a href="">NumPy</a></li>
-        <li><a href="">Pupil Apriltags</a></li>
-        <li><a href="">RobotPy</a></li>
-        <li><a href="">Transforms3d</a></li>
+        <li><a href="https://github.com/PIE-Cubed/2023-Jetson-Code/wiki/Packages#----pupil-apriltags">Pupil Apriltags</a></li>
+        <li><a href="https://github.com/PIE-Cubed/2023-Jetson-Code/wiki/Packages#----opencv-python">OpenCV Python</a></li>
+        <li><a href="https://github.com/PIE-Cubed/2023-Jetson-Code/wiki/Packages#----robotpy">RobotPy</a></li>
+        <li><a href="https://github.com/PIE-Cubed/2023-Jetson-Code/wiki/Packages#----numpy">NumPy</a></li>
+        <li><a href="https://github.com/PIE-Cubed/2023-Jetson-Code/wiki/Packages#----transforms3d">Transforms3d</a></li>
     </ul>
     <li><a href="">Placeholder</a></li>
 </ul>
