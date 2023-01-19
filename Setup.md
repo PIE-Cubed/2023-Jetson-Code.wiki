@@ -9,15 +9,16 @@
 <p>
     To set up the Jetson you will need:
     <ul>
-        <li>A Computer</li>
+        <li>A Windows or Linux Computer</li>
         <li>A 64GB microSD card</li>
         <li>A microSD card to USB adapter</li>
-        <li>A Micro-USB Power Supply capable of delivering 5 Volts @ 2 Amps</li>
+        <li>A Micro-USB Power Supply capable of delivering 5 a tleast 5W of power, but 5 Volts @ 2 Amps is prefered</li>
         <li>A Keyboard and Mouse</li>
         <li>A Monitor</li>
     </ul>
 </p>
 
+</br>
 </br>
 
 <h2> Setup Procedure </h2>
@@ -26,7 +27,10 @@
     <ol>
         <li>Download <a href="https://www.balena.io/etcher/" target="_blank">balenaEtcher</a> and follow the setup instructions</li>
         <li>Download the <a href="https://github.com/Discombobulated88/Xubuntu-20.04-L4T-32.3.1/releases/download/v1.0/Xubuntu-20.04-l4t-r32.3.1.tar.tbz2">Xubuntu Jetson Nano Image</a></li>
-        <li>Flash the image to the microSD card using balenaEtcher</li>
+        <li>Download <a href="" target="_blank">7-Zip</a> </li>
+        <li>Extract the .tbz2 file using 7-Zip to reveal the contained .tar file</li>
+        <li>Extract the .tar file using 7-Zip to reveal the contined .img file</li> 
+        <li>Flash the .img file to the microSD card using balenaEtcher</li>
         <ul>
             <li>Note: This process will take about 10 minutes</li>
         </ul>
@@ -38,6 +42,8 @@
     </ol>
 </p>
 
+</br>
+
 <h3> System Setup </h3>
 <p>
     <ol>
@@ -48,39 +54,49 @@
     </ol>
 </p>
 
+</br>
+
 <h3> Upgrade to 22.04 </h3>
 <p>
     <ol>
         <li>Open terminal emulator from the icon in the top left</li>
         <li>Run the following commands in order:</li>
     </ol>
-    <ol>
+</p>
+<p>
 
-        wget http://ports.ubuntu.com/pool/main/libf/libffi/libffi6_3.2.1-8_arm64.deb && sudo apt install ./libffi6_3.2.1-8_arm64.deb
-</ol>
-    <ol>
+    wget -O libffi6.deb http://ports.ubuntu.com/pool/main/libf/libffi/libffi6_3.2.1-8_arm64.deb && sudo apt install ./libffi6.deb
+</p>
+<p>
 
-        sudo apt update && sudo apt upgrade -y && sudo apt autoremove -y
-</ol>
-    <ol>
+    wget -O firefox.deb http://ports.ubuntu.com/pool/main/f/firefox/firefox_108.0.2+build1-0ubuntu0.20.04.1_arm64.deb
+</p>
+<p>
 
-        sudo apt remove firefox -y
-</ol>
-    <ol>
+    sudo apt update && sudo apt upgrade -y && sudo apt autoremove -y
+</p>
+<p>
 
-        sudo update-manager -c -d
-</ol>
+    sudo apt remove firefox -y
+</p>
+<p>
+
+    sudo update-manager -c -d
+</p>
+<p>
     <ul>
         Notes:
         <ul>
-            <li>During the update process, several prompt will appear on screen.</li>
-            <ul>
-                <li>For the first prompt about the system configuration, choose to keep the old one</li>
-                <li>For the second prompt about firefox, confirm that you would like to install it but prepare for the install to fail</li>
-            </ul>
+            <li>During the update process several prompt will appear on the screen. Most of them can be mindlessly clicked through, but there are two that cannot:</li>
+            <ol>
+                <li>The first involves the system configuration, when prompted select the keep old configuration option</li>
+                <li>The second involves firefox, when the snap install fails click the option in the dialoge box to continue</li>
+            </ol>
         </ul>
     </ul>
 </p>
+
+</br>
 
 <h3> Install the Required Packages </h3>
 <p>
@@ -88,76 +104,148 @@
         <li>Open terminal emulator from the icon in the top left</li>
         <li>Run the following commands in order:</li>
     </ol>
-    <ol>
+</p>
+<p>
 
-        sudo dpkg --remove --force-reinstreq firefox firefox-locale-en snap
-</ol>
-    <ol>
+    sudo dpkg --remove --force-remove-reinstreq firefox firefox-locale-en snap
+</p>
+<p>
 
-        sudo dpkg --purge firefox
-</ol>
-    <ol>
+    sudo dpkg --purge firefox
+</p>
+<p>
 
-        sudo apt install python3 python3-dev python3-pip python3-pil python3-smbus git cmake ninja-build -y
-</ol>
-    <ol>
+    sudo apt install ./firefox.deb
+</p>
+<p>
 
-        pip install -U pip setuptools wheel
-</ol>
-    <ol>
+    sudo apt install python3 python3-dev python3-pip python3-pil python3-smbus git git-lfs cmake ninja-build zip unzip -y
+</p>
+<p>
 
-        pip install transforms3d opencv-contrib-python pupil-apriltags
-</ol>
-    <ol>
+    pip install -U pip setuptools wheel
+</p>
+<p>
 
-        pip install --find-links https://tortall.net/~robotpy/wheels/2023/raspbian/ wpilib robotpy-hal robotpy-halsim-gui robotpy-installer robotpy-wpilib-utilities robotpy-wpimath robotpy-wpinet robotpy-wpiutil robotpy robotpy-cscore robotpy-apriltag
-</ol>
+    pip install transforms3d opencv-contrib-python pupil-apriltags
+</p>
+<p>
+
+    pip install --find-links https://tortall.net/~robotpy/wheels/2023/raspbian/ wpilib robotpy-hal robotpy-halsim-gui robotpy-installer robotpy-wpilib-utilities robotpy-wpimath robotpy-wpinet robotpy-wpiutil robotpy robotpy-cscore
+</p>
+<p>
     <ul>
         Notes:
         <ul>
-            <li>After running the dpkg commands, all possible web browsers will be uninstalled</li>
-            <li>The robotpy install will take a <strong>VERY</strong> long time (about four hours)</li>
+            <li>After running the dpkg commands, all web browsers will have been removed from the Jetson Nano</li>
+            <li>The robotpy install can take a <strong>VERY</strong> long time (up to four hours)</li>
+            <li>The robotpy install can be done with pip, but it will take even longer to install</li>
         </ul>
     </ul>
 </p>
 
-<h3> Aquire the Best IDE: </h3>
+</br>
+
+<h3> Install VSCode: </h3>
 <p>
-    <ol>
-        To download the best IDE for arm64, run the following commands:
-    </ol>
-    <ol>
+    To install VSCode for for arm64, run the following commands:
+</p>
+<p>
 
-        wget -O code_arm64.deb https://code.visualstudio.com/sha/download?build=stable&os=linux-deb-arm64
-</ol>
-    <ol>
+    wget -O code_arm64.deb https://code.visualstudio.com/sha/download?build=stable&os=linux-deb-arm64
+</p>
+<p>
 
-        sudo apt install ./code_arm64.deb
-</ol>
+    sudo apt install ./code_arm64.deb
+</p>
+<p>
     <ol>
         VSCode should now be available in the apps drawer and the Python extension can be easily installed from the extension menu.
     </ol>
 </p>
 
-<h3> Clone the Repositories: </h3>
+</br>
+
+<h3> Clone the Git Repositories: </h3>
 <p>
     <ol>
-        Run the following command:
+        Run the following commands to clone the repositories:
+    </ol>
+</p>
+<p>
 
-        cd && cd Documents/
-</ol>
-    <ol>
+    cd && cd Documents/
+</p>
+<p>
 
-        git clone https://github.com/PIE-Cubed/2023-Jetson-Code && git clone https://github.com/PIE-Cubed/2023-Jetson-Code 2023-Jetson-Code-Test
-</ol>
+    git clone https://github.com/PIE-Cubed/2023-Jetson-Code && git clone https://github.com/PIE-Cubed/2023-Jetson-Code 2023-Jetson-Code-Test
+</p>
+<p>
     <ol>
-        Once these reopsitories have been cloned, enter VSCode, navigate to the source control tab, click on the three dots in the top right, select the checkout to... option, and click on origin/testing. This will switch the 2023-Jetson-Code-Test folder to contain the devlopment branch for the Jetson Code repository.
+        Once cloned, enter VSCode, navigate to the source control tab, click on the three dots in the top right, select the "checkout to..." option, and click on origin/testing to switch the 2023-Jetson-Code-Test folder to contain the development branch of the repository.
     </ol>
 </p>
 
 </br>
 
+<h3> Add the Custom Nvidia libraries </h3>
+<p>
+    In the standard Jetson Nano image, Nvidia provides several libraries that accelerate OpenCV by utilizing the Jetson's GPU. Since we are using a custom image, these libraries are not present and need to be installed. With the following commands:
+</p>
+<p>
+    <ol>
+        <li>Download the zip files containing the libraries</li>
+    </ol>
+
+    wget -i downloads.txt
+</p>
+<p>
+    <ol start="2">
+        <li>Unzip the cuda repo and add its public key</li>
+    </ol>
+
+    sudo unzip cuda-repo-l4t-10-2-local.zip -d /var/cuda-repo-l4t-10-2-local && sudo apt-key *.pub
+</p>
+<p>
+    <ol start="3">
+        <li>Unzip the visionworks repo and add its key</li>
+    </ol>
+
+    sudo unzip visionworks-repo.zip -d /var/visionworks-repo && sudo apt-key GPGKEY
+</p>
+<p>
+    <ol start="4">
+        <li>Unzip the visionworks sfm repo and add its key</li>
+    </ol>
+
+    sudo unzip visionworks-sfm-repo.zip -d /var/visionworks-sfm-repo && sudo apt-key GPGKEY
+</p>
+<p>
+    <ol start="5">
+        <li>Unzip the visionworks tracking repo and add its key</li>
+    </ol>
+
+    sudo unzip visionworks-tracking-repo.zip -d /var/visionworks-tracking-repo && sudo apt-key GPGKEY
+</p>
+<p>
+    <ol start="6">
+        <li>Unzip the sources list to the apt path</li>
+    </ol>
+
+    sudo unzip -o sources.list.d.zip -d /etc/apt/sources.list.d/
+</p>
+<p>
+    <ol start="7">
+        <li>Run the standard update and upgrade commands to ensure the links are being checked</li>
+    </ol>
+
+    sudo apt update && sudo apt upgrade -y && sudo apt autoremove -y
+</p>
+
+</br>
+</br>
+
 <h2> Finished! </h2>
 <p>
-    Congratulations! Your Jetson Nano should now be set up with a Xubuntu 22.04, Python 3.10, and all the required packages to to run our custom April Tags detection.
+    Congratulations! Your Jetson Nano should now be set up with a Xubuntu 22.04, Python 3.10.6, and all the required packages to run our custom April Tags detection.
 </p>

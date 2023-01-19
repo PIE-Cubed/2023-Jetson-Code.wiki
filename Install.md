@@ -19,9 +19,6 @@
 
     pip install transforms3d opencv-contrib-python pupil-apriltags robotpy[apriltag]
 </p>
-<p>
-    <strong>DO NOT</strong> run the script with root provledges as this will cause cmake and pip to install their packages in incorrect locations, breaking the dependencies of other packages.
-</p>
 
 </br>
 
