@@ -98,28 +98,132 @@
 
 </br>
 
+<h3> Reinstall Firefox </h3>
+<p>
+    To make the execution of these commands easier, it is recomended that a web browser (specifically Firefox) be installed. To do this run the following commands in order:
+    <ol>
+        <li>Purge the broken snap install of Firefox</li>
+    </ol>
+
+    sudo dpkg --remove --force-remove-reinstreq firefox firefox-locale-en snap && sudo dpkg --purge firefox
+</p>
+<p>
+    <ol start="2">
+        <li>Install an outdated version of firefox to make copying these commands easier</li>
+    </ol>
+
+    sudo apt install ./firefox.deb -y
+</p>
+<p>
+    <ol start="3">
+        <li>Add the Firefox repositry to the sources list</li>
+    </ol>
+
+    sudo add-apt-repository ppa:mozillateam/ppa
+</p>
+<p>
+    <ol start="4">
+        <li>Set make the .deb priority higher than the snap priority</li>
+    </ol>
+
+    echo '
+    Package: *
+    Pin: release o=LP-PPA-mozillateam
+    Pin-Priority: 1001
+    ' | sudo tee /etc/apt/preferences.d/mozilla-firefox
+</p>
+<p>
+    <ol start="5">
+        <li>Ensure that future updates install from the .deb file</li>
+    </ol>
+
+    echo 'Unattended-Upgrade::Allowed-Origins:: "LP-PPA-mozillateam:${distro_codename}";' | sudo tee /etc/apt/apt.conf.d/51unattended-upgrades-firefox
+</p>
+<p>
+    <ol start="6">
+        <li>Remove the outdated version and install the new one</li>
+    </ol>
+
+    sudo apt remove firefox -y && sudo apt install firefox -y
+</p>
+
+</br>
+
+<h3> Add the Custom Nvidia libraries </h3>
+<p>
+    In the standard Jetson Nano image, Nvidia provides several libraries that accelerate OpenCV by utilizing the Jetson's GPU. Since we are using a custom image, these libraries are not present and need to be installed. With the following commands:
+</p>
+<p>
+    <ol>
+        <li>Download the zip files containing the libraries with the following commands:</li>
+    </ol>
+
+    wget https://github.com/PIE-Cubed/2023-Jetson-Code/raw/testing/Nvidia-Downloads/sources.list.d.zip
+    wget https://github.com/PIE-Cubed/2023-Jetson-Code/raw/testing/Nvidia-Downloads/visionworks-repo.zip
+    wget https://github.com/PIE-Cubed/2023-Jetson-Code/raw/testing/Nvidia-Downloads/visionworks-sfm-repo.zip
+    wget https://github.com/PIE-Cubed/2023-Jetson-Code/raw/testing/Nvidia-Downloads/visionworks-tracking-repo.zip
+    wget https://github.com/PIE-Cubed/2023-Jetson-Code/raw/testing/Nvidia-Downloads/cuda-repo-l4t-10-2-local.zip
+</p>
+<p>
+    <ol start="2">
+        <li>Unzip the cuda repo and add its public key</li>
+    </ol>
+
+    sudo unzip cuda-repo-l4t-10-2-local.zip -d /var/cuda-repo-l4t-10-2-local && sudo apt-key add /var/cuda-repo-l4t-10-2-local/*.pub
+</p>
+<p>
+    <ol start="3">
+        <li>Unzip the visionworks repo and add its public key</li>
+    </ol>
+
+    sudo unzip visionworks-repo.zip -d /var/visionworks-repo && sudo apt-key add /var/visionworks-repo/GPGKEY
+</p>
+<p>
+    <ol start="4">
+        <li>Unzip the visionworks sfm repo and add its public key</li>
+    </ol>
+
+    sudo unzip visionworks-sfm-repo.zip -d /var/visionworks-sfm-repo && sudo apt-key add /var/visionworks-sfm-repo/GPGKEY
+</p>
+<p>
+    <ol start="5">
+        <li>Unzip the visionworks tracking repo and add its public key</li>
+    </ol>
+
+    sudo unzip visionworks-tracking-repo.zip -d /var/visionworks-tracking-repo && sudo apt-key add /var/visionworks-tracking-repo/GPGKEY
+</p>
+<p>
+    <ol start="6">
+        <li>Unzip the sources list to the apt path</li>
+    </ol>
+
+    sudo unzip -o sources.list.d.zip -d /etc/apt/sources.list.d/
+</p>
+<p>
+    <ol start="7">
+        <li>Run the standard update and upgrade commands to ensure the links are being checked</li>
+    </ol>
+
+    sudo apt update && sudo apt upgrade -y && sudo apt autoremove -y
+</p>
+<p>
+    <ol start="8">
+        <li>Forcibly install a few of the visionworks libraries</li>
+    </ol>
+
+    sudo apt install nvidia-l4t-camera -y -f
+</p>
+
+</br>
+
 <h3> Install the Required Packages </h3>
 <p>
     <ol>
         <li>Open terminal emulator from the icon in the top left</li>
         <li>Run the following commands in order:</li>
     </ol>
-</p>
-<p>
 
-    sudo dpkg --remove --force-remove-reinstreq firefox firefox-locale-en snap
-</p>
-<p>
-
-    sudo dpkg --purge firefox
-</p>
-<p>
-
-    sudo apt install ./firefox.deb
-</p>
-<p>
-
-    sudo apt install python3 python3-dev python3-pip python3-pil python3-smbus git git-lfs cmake ninja-build zip unzip -y
+    sudo apt install python3 python3-dev python3-pip python3-pil python3-smbus git git-lfs cmake ninja-build zip unzip gnome-shell-extension-manager -y
 </p>
 <p>
 
@@ -137,9 +241,8 @@
     <ul>
         Notes:
         <ul>
-            <li>After running the dpkg commands, all web browsers will have been removed from the Jetson Nano</li>
-            <li>The robotpy install can take a <strong>VERY</strong> long time (up to four hours)</li>
-            <li>The robotpy install can be done with pip, but it will take even longer to install</li>
+            <li>The robotpy install can take a <strong>VERY</strong> long time to complete (up to four hours)</li>
+            <li>For convenience, the robotpy install can be done with pip, but it will take even longer to complete</li>
         </ul>
     </ul>
 </p>
@@ -152,11 +255,11 @@
 </p>
 <p>
 
-    wget -O code_arm64.deb https://code.visualstudio.com/sha/download?build=stable&os=linux-deb-arm64
+    wget -O vscode.deb https://code.visualstudio.com/sha/download?build=stable&os=linux-deb-arm64
 </p>
 <p>
 
-    sudo apt install ./code_arm64.deb
+    sudo apt install ./vscode.deb
 </p>
 <p>
     <ol>
@@ -168,11 +271,7 @@
 
 <h3> Clone the Git Repositories: </h3>
 <p>
-    <ol>
-        Run the following commands to clone the repositories:
-    </ol>
-</p>
-<p>
+    Run the following commands to clone the repositories:
 
     cd && cd Documents/
 </p>
@@ -184,62 +283,6 @@
     <ol>
         Once cloned, enter VSCode, navigate to the source control tab, click on the three dots in the top right, select the "checkout to..." option, and click on origin/testing to switch the 2023-Jetson-Code-Test folder to contain the development branch of the repository.
     </ol>
-</p>
-
-</br>
-
-<h3> Add the Custom Nvidia libraries </h3>
-<p>
-    In the standard Jetson Nano image, Nvidia provides several libraries that accelerate OpenCV by utilizing the Jetson's GPU. Since we are using a custom image, these libraries are not present and need to be installed. With the following commands:
-</p>
-<p>
-    <ol>
-        <li>Download the zip files containing the libraries</li>
-    </ol>
-
-    wget -i downloads.txt
-</p>
-<p>
-    <ol start="2">
-        <li>Unzip the cuda repo and add its public key</li>
-    </ol>
-
-    sudo unzip cuda-repo-l4t-10-2-local.zip -d /var/cuda-repo-l4t-10-2-local && sudo apt-key *.pub
-</p>
-<p>
-    <ol start="3">
-        <li>Unzip the visionworks repo and add its key</li>
-    </ol>
-
-    sudo unzip visionworks-repo.zip -d /var/visionworks-repo && sudo apt-key GPGKEY
-</p>
-<p>
-    <ol start="4">
-        <li>Unzip the visionworks sfm repo and add its key</li>
-    </ol>
-
-    sudo unzip visionworks-sfm-repo.zip -d /var/visionworks-sfm-repo && sudo apt-key GPGKEY
-</p>
-<p>
-    <ol start="5">
-        <li>Unzip the visionworks tracking repo and add its key</li>
-    </ol>
-
-    sudo unzip visionworks-tracking-repo.zip -d /var/visionworks-tracking-repo && sudo apt-key GPGKEY
-</p>
-<p>
-    <ol start="6">
-        <li>Unzip the sources list to the apt path</li>
-    </ol>
-
-    sudo unzip -o sources.list.d.zip -d /etc/apt/sources.list.d/
-</p>
-<p>
-    <ol start="7">
-        <li>Run the standard update and upgrade commands to ensure the links are being checked</li>
-    </ol>
-
-    sudo apt update && sudo apt upgrade -y && sudo apt autoremove -y
 </p>
 
 </br>
