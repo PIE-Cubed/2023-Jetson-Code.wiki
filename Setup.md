@@ -74,6 +74,10 @@
 <p>
 
     sudo apt update && sudo apt upgrade -y && sudo apt autoremove -y
+<p>
+
+    sudo reboot
+</p>
 </p>
 <p>
 
@@ -84,12 +88,16 @@
     sudo update-manager -c -d
 </p>
 <p>
+
+    sudo reboot
+</p>
+<p>
     <ul>
         Notes:
         <ul>
             <li>During the update process several prompt will appear on the screen. Most of them can be mindlessly clicked through, but there are two that cannot:</li>
             <ol>
-                <li>The first involves the system configuration, when prompted select the keep old configuration option</li>
+                <li>The first involves the system configuration, when prompted opt tp replace the old configuration</li>
                 <li>The second involves firefox, when the snap install fails click the option in the dialoge box to continue</li>
             </ol>
         </ul>
@@ -166,52 +174,69 @@
 </p>
 <p>
     <ol start="2">
-        <li>Unzip the cuda repo and add its public key</li>
+        <li>Unzip the repos and add their public keys to aptitude</li>
     </ol>
 
     sudo unzip cuda-repo-l4t-10-2-local.zip -d /var/cuda-repo-l4t-10-2-local && sudo apt-key add /var/cuda-repo-l4t-10-2-local/*.pub
-</p>
-<p>
-    <ol start="3">
-        <li>Unzip the visionworks repo and add its public key</li>
-    </ol>
-
     sudo unzip visionworks-repo.zip -d /var/visionworks-repo && sudo apt-key add /var/visionworks-repo/GPGKEY
-</p>
-<p>
-    <ol start="4">
-        <li>Unzip the visionworks sfm repo and add its public key</li>
-    </ol>
-
     sudo unzip visionworks-sfm-repo.zip -d /var/visionworks-sfm-repo && sudo apt-key add /var/visionworks-sfm-repo/GPGKEY
-</p>
-<p>
-    <ol start="5">
-        <li>Unzip the visionworks tracking repo and add its public key</li>
-    </ol>
-
     sudo unzip visionworks-tracking-repo.zip -d /var/visionworks-tracking-repo && sudo apt-key add /var/visionworks-tracking-repo/GPGKEY
 </p>
 <p>
-    <ol start="6">
+    <ol start="3">
         <li>Unzip the sources list to the apt path</li>
     </ol>
 
     sudo unzip -o sources.list.d.zip -d /etc/apt/sources.list.d/
 </p>
 <p>
-    <ol start="7">
+    <ol start="4">
+        <li>Reinstall the Firefox repositry as the previous command overrites the sources file</li>
+    </ol>
+
+    sudo add-apt-repository ppa:mozillateam/ppa
+</p>
+<p>
+    <ol start="5">
         <li>Run the standard update and upgrade commands to ensure the links are being checked</li>
     </ol>
 
     sudo apt update && sudo apt upgrade -y && sudo apt autoremove -y
 </p>
 <p>
-    <ol start="8">
-        <li>Forcibly install a few of the visionworks libraries</li>
+    <ol start="6">
+        <li>Force install the Nvidia-l4t-init library</li>
     </ol>
 
-    sudo apt install nvidia-l4t-camera -y -f
+    sudo dpkg -i --force-all /var/cache/apt/archives/nvidia-l4t-init_32.7.3-20221122092935_arm64.deb
+</p>
+<p>
+    <ol start="7">
+        <li>Install the most essential of the l4t libraries</li>
+    </ol>
+
+    sudo apt install nvidia-l4t-core nvidia-l4t-cuda nvidia-l4t-camera -y
+</p>
+<p>
+    <ol start="8">
+        <li>Move the cache files from previous versions and perform clean installs</li>
+    </ol>
+
+    sudo mv /var/lib/dpkg/info/ /var/lib/dpkg/backup/
+    sudo mkdir /var/lib/dpkg/info/
+    sudo apt update && sudo apt -f install
+    sudo mv /var/lib/dpkg/info/* /var/lib/dpkg/backup/
+    sudo rm -rf /var/lib/dpkg/info
+    sudo mv /var/lib/dpkg/backup/ /var/lib/dpkg/info/
+</p>
+<p>
+    <ul>
+        Notes:
+        <ul>
+            <li>If any prompts appear on the screen, enter Y into the terminal</li>
+            <li>Expect the install of nvidia-l4t-init, nvidia-l4t-initrd, nvidia-l4t-bootloader, and nvidia-l4t-xusb to fail</li>
+        </ul>
+    </ul>
 </p>
 
 </br>
@@ -241,6 +266,7 @@
     <ul>
         Notes:
         <ul>
+            <li>When prompted to chose a display manager, select gdm3</li>
             <li>The robotpy install can take a <strong>VERY</strong> long time to complete (up to four hours)</li>
             <li>For convenience, the robotpy install can be done with pip, but it will take even longer to complete</li>
         </ul>
@@ -255,11 +281,11 @@
 </p>
 <p>
 
-    wget -O vscode.deb https://code.visualstudio.com/sha/download?build=stable&os=linux-deb-arm64
+    wget -O vscode.deb "https://code.visualstudio.com/sha/download?build=stable&os=linux-deb-arm64"
 </p>
 <p>
 
-    sudo apt install ./vscode.deb
+    sudo apt install ./vscode.deb -y
 </p>
 <p>
     <ol>
@@ -291,4 +317,15 @@
 <h2> Finished! </h2>
 <p>
     Congratulations! Your Jetson Nano should now be set up with a Xubuntu 22.04, Python 3.10.6, and all the required packages to run our custom April Tags detection.
+</p>
+
+</br>
+
+<h3> Clean Up </h3>
+<p>
+    If you wish to free up disk space, the following commands will remove the unneeded archives:
+</p>
+<p>
+
+    sudo rm -rf *.zip *.deb
 </p>
