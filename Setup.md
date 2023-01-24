@@ -96,11 +96,8 @@
         Notes:
         <ul>
             <li>While downloading Firefox it is possible that the download will fail because a new version was released. If this happens, visit <a href="http://ports.ubuntu.com/pool/main/f/firefox/" target="_blank">this site</a>, navigate to the bottom, copy the link of the most recent .deb file for arm64 Ubuntu 20.04, and replace the link being used.</li>
-            <li>During the update process several prompt will appear on the screen. Most of them can be mindlessly clicked through, but there are two that cannot:</li>
-            <ol>
-                <li>The first involves the system configuration, when prompted opt to replace the old configuration</li>
-                <li>The second involves Firefox, when the snap install fails click the option in the dialog box to continue</li>
-            </ol>
+            <li>During the update process several prompt will appear on the screen and most of them can be mindlessly clicked through.</li>
+            <li> However, when prompted about the system configuration opt to replace the old one and when prompted about Firefox acknowledge that the snap install failed</li>
         </ul>
     </ul>
 </p>
