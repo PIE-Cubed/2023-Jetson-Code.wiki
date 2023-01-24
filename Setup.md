@@ -10,9 +10,9 @@
     To set up the Jetson you will need:
     <ul>
         <li>A Windows or Linux Computer</li>
-        <li>A 64GB microSD card</li>
-        <li>A microSD card to USB adapter</li>
-        <li>A Micro-USB Power Supply capable of delivering 5 a tleast 5W of power, but 5 Volts @ 2 Amps is prefered</li>
+        <li>A 64GB micro SD card</li>
+        <li>A micro SD card to USB adapter</li>
+        <li>A Micro-USB Power Supply capable of delivering 5 at least 5W of power, but 5 Volts @ 2 Amps is preferred</li>
         <li>A Keyboard and Mouse</li>
         <li>A Monitor</li>
     </ul>
@@ -29,13 +29,13 @@
         <li>Download the <a href="https://github.com/Discombobulated88/Xubuntu-20.04-L4T-32.3.1/releases/download/v1.0/Xubuntu-20.04-l4t-r32.3.1.tar.tbz2">Xubuntu Jetson Nano Image</a></li>
         <li>Download <a href="" target="_blank">7-Zip</a> </li>
         <li>Extract the .tbz2 file using 7-Zip to reveal the contained .tar file</li>
-        <li>Extract the .tar file using 7-Zip to reveal the contined .img file</li> 
-        <li>Flash the .img file to the microSD card using balenaEtcher</li>
+        <li>Extract the .tar file using 7-Zip to reveal the continued .img file</li> 
+        <li>Flash the .img file to the micro SD card using balenaEtcher</li>
         <ul>
             <li>Note: This process will take about 10 minutes</li>
         </ul>
-        <li>After the flash is complete, eject the microSD</li>
-        <li>Insert the microSD card (with system image written to it) into the slot on the underside of the Jetson Nano's heat sink</li>
+        <li>After the flash is complete, eject the micro SD</li>
+        <li>Insert the micro SD card (with system image written to it) into the slot on the underside of the Jetson Nano's heat sink</li>
         <li>Connect the display, mouse, and keyboard to the Jetson</li>
         <li>Connect the Micro-USB power supply or DC power supply, which will power on the Jetson and boot it automatically</li>
         <li>A green LED next to the Micro-USB connector will light as soon as the Jetson powers on</li>
@@ -69,7 +69,7 @@
 </p>
 <p>
 
-    wget -O firefox.deb http://ports.ubuntu.com/pool/main/f/firefox/firefox_108.0.2+build1-0ubuntu0.20.04.1_arm64.deb
+    wget -O firefox.deb http://ports.ubuntu.com/pool/main/f/firefox/firefox_109.0+build2-0ubuntu0.20.04.1_arm64.deb
 </p>
 <p>
 
@@ -95,10 +95,11 @@
     <ul>
         Notes:
         <ul>
+            <li>While downloading Firefox it is possible that the download will fail because a new version was released. If this happens, visit <a href="http://ports.ubuntu.com/pool/main/f/firefox/" target="_blank">this site</a>, navigate to the bottom, copy the link of the most recent .deb file for arm64 Ubuntu 20.04, and replace the link being used.</li>
             <li>During the update process several prompt will appear on the screen. Most of them can be mindlessly clicked through, but there are two that cannot:</li>
             <ol>
-                <li>The first involves the system configuration, when prompted opt tp replace the old configuration</li>
-                <li>The second involves firefox, when the snap install fails click the option in the dialoge box to continue</li>
+                <li>The first involves the system configuration, when prompted opt to replace the old configuration</li>
+                <li>The second involves Firefox, when the snap install fails click the option in the dialog box to continue</li>
             </ol>
         </ul>
     </ul>
@@ -108,7 +109,7 @@
 
 <h3> Reinstall Firefox </h3>
 <p>
-    To make the execution of these commands easier, it is recomended that a web browser (specifically Firefox) be installed. To do this run the following commands in order:
+    To make the execution of these commands easier, it is recommended that a web browser (specifically Firefox) be installed. To do this run the following commands in order:
     <ol>
         <li>Purge the broken snap install of Firefox</li>
     </ol>
@@ -124,7 +125,7 @@
 </p>
 <p>
     <ol start="3">
-        <li>Add the Firefox repositry to the sources list</li>
+        <li>Add the Firefox repository to the sources list</li>
     </ol>
 
     sudo add-apt-repository ppa:mozillateam/ppa
@@ -174,7 +175,7 @@
 </p>
 <p>
     <ol start="2">
-        <li>Unzip the repos and add their public keys to aptitude</li>
+        <li>Unzip the repositories and add their public keys to aptitude</li>
     </ol>
 
     sudo unzip cuda-repo-l4t-10-2-local.zip -d /var/cuda-repo-l4t-10-2-local && sudo apt-key add /var/cuda-repo-l4t-10-2-local/*.pub
@@ -191,7 +192,7 @@
 </p>
 <p>
     <ol start="4">
-        <li>Reinstall the Firefox repositry as the previous command overrites the sources file</li>
+        <li>Reinstall the Firefox repository as the previous command overwrites the sources file</li>
     </ol>
 
     sudo add-apt-repository ppa:mozillateam/ppa
@@ -249,6 +250,10 @@
     </ol>
 
     sudo apt install python3 python3-dev python3-pip python3-pil python3-smbus git git-lfs cmake ninja-build zip unzip gnome-shell-extension-manager -y
+</p>
+<p>
+
+    git config --global user.name "2199 Jetson {Number}" && git config --global user.email "robolionsgit@gmail.com
 </p>
 <p>
 
