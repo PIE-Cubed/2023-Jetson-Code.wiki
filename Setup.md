@@ -185,40 +185,26 @@
 </p>
 <p>
     <ol start="4">
-        <li>Reinstall the Firefox repository as the previous command overwrites the sources file</li>
-    </ol>
-
-    sudo add-apt-repository ppa:mozillateam/ppa
-</p>
-<p>
-    <ol start="5">
         <li>Run the standard update and upgrade commands to ensure the links are being checked</li>
     </ol>
 
     sudo apt update && sudo apt upgrade -y && sudo apt autoremove -y
 </p>
 <p>
-    <ol start="6">
-        <li>Force install the Nvidia-l4t-init library</li>
-    </ol>
-
-    sudo dpkg -i --force-all /var/cache/apt/archives/nvidia-l4t-init_32.7.3-20221122092935_arm64.deb
-</p>
-<p>
-    <ol start="7">
+    <ol start="5">
         <li>Install the most essential of the l4t libraries</li>
     </ol>
 
-    sudo apt install nvidia-l4t-core nvidia-l4t-cuda nvidia-l4t-camera -y
+    sudo apt install nvidia-l4t-camera -y
 </p>
 <p>
-    <ol start="8">
+    <ol start="6">
         <li>Move the cache files from previous versions and perform clean installs</li>
     </ol>
 
     sudo mv /var/lib/dpkg/info/ /var/lib/dpkg/backup/
     sudo mkdir /var/lib/dpkg/info/
-    sudo apt update && sudo apt -f install
+    sudo apt update && sudo apt -f install -y
     sudo mv /var/lib/dpkg/info/* /var/lib/dpkg/backup/
     sudo rm -rf /var/lib/dpkg/info
     sudo mv /var/lib/dpkg/backup/ /var/lib/dpkg/info/
@@ -228,7 +214,7 @@
         Notes:
         <ul>
             <li>If any prompts appear on the screen, enter Y into the terminal</li>
-            <li>Expect the install of nvidia-l4t-init, nvidia-l4t-initrd, nvidia-l4t-bootloader, and nvidia-l4t-xusb to fail</li>
+            <li>Expect the install of nvidia-l4t-camera to fail</li>
         </ul>
     </ul>
 </p>
@@ -242,7 +228,7 @@
         <li>Run the following commands in order:</li>
     </ol>
 
-    sudo apt install python3 python3-dev python3-pip python3-pil python3-smbus git git-lfs cmake ninja-build zip unzip gnome-shell-extension-manager -y
+    sudo apt install python3 python3-dev python3-pip python3-pil python3-smbus git git-lfs cmake ninja-build zip unzip gnome-shell-extension-manager gedit -y
 </p>
 <p>
 
