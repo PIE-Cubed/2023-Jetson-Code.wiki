@@ -31,10 +31,6 @@
         <li>Extract the .tbz2 file using 7-Zip to reveal the contained .tar file</li>
         <li>Extract the .tar file using 7-Zip to reveal the continued .img file</li> 
         <li>Flash the .img file to the micro SD card using balenaEtcher</li>
-        <ul>
-            <li>Note: This process will take about 10 minutes</li>
-        </ul>
-        <li>After the flash is complete, eject the micro SD</li>
         <li>Insert the micro SD card (with system image written to it) into the slot on the underside of the Jetson Nano's heat sink</li>
         <li>Connect the display, mouse, and keyboard to the Jetson</li>
         <li>Connect the Micro-USB power supply or DC power supply, which will power on the Jetson and boot it automatically</li>
