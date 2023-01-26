@@ -293,6 +293,9 @@
     <ol>
         Once cloned, enter VSCode, navigate to the source control tab, click on the three dots in the top right, select the "checkout to..." option, and click on origin/testing to switch the 2023-Jetson-Code-Test folder to contain the development branch of the repository.
     </ol>
+    <ol>
+        While inside VScode, it is strongly recomended to enable the autosave feature, letting it run afterDelay, and the git fetch feature, to true, from the settings menu (bottom left).
+    </ol>
 </p>
 
 </br>
