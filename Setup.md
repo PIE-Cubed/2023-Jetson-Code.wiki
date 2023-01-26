@@ -232,7 +232,7 @@
 </p>
 <p>
 
-    git config --global user.name "2199 Jetson {Number}" && git config --global user.email "robolionsgit@gmail.com
+    git config --global user.name "2199 Jetson {Number}" && git config --global user.email "robolionsgit@gmail.com"
 </p>
 <p>
 
@@ -250,7 +250,7 @@
     <ul>
         Notes:
         <ul>
-            <li>When prompted to chose a display manager, select gdm3</li>
+            <li>When prompted to chose a display manager, select lightdm</li>
             <li>The robotpy install can take a <strong>VERY</strong> long time to complete (up to four hours)</li>
             <li>For convenience, the robotpy install can be done with pip, but it will take even longer to complete</li>
         </ul>
