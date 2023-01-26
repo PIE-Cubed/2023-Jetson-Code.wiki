@@ -27,7 +27,7 @@
     <ol>
         <li>Download <a href="https://www.balena.io/etcher/" target="_blank">balenaEtcher</a> and follow the setup instructions</li>
         <li>Download the <a href="https://github.com/Discombobulated88/Xubuntu-20.04-L4T-32.3.1/releases/download/v1.0/Xubuntu-20.04-l4t-r32.3.1.tar.tbz2">Xubuntu Jetson Nano Image</a></li>
-        <li>Download <a href="" target="_blank">7-Zip</a> </li>
+        <li>Download <a href="https://www.7-zip.org/download.html" target="_blank">7-Zip</a> </li>
         <li>Extract the .tbz2 file using 7-Zip to reveal the contained .tar file</li>
         <li>Extract the .tar file using 7-Zip to reveal the continued .img file</li> 
         <li>Flash the .img file to the micro SD card using balenaEtcher</li>
