@@ -281,13 +281,13 @@
 
 <h3> Clone the Git Repositories: </h3>
 <p>
-    Run the following commands to clone the repositories:
+    Run the following commands to clone the repositories and the wiki locally:
 
     cd && cd Documents/
 </p>
 <p>
 
-    git clone https://github.com/PIE-Cubed/2023-Jetson-Code && git clone https://github.com/PIE-Cubed/2023-Jetson-Code 2023-Jetson-Code-Test
+    git clone https://github.com/PIE-Cubed/2023-Jetson-Code && git clone https://github.com/PIE-Cubed/2023-Jetson-Code 2023-Jetson-Code-Test && git clone https://github.com/PIE-Cubed/2023-Jetson-Code.wiki.git 2023-Jetson-Code-Wiki
 </p>
 <p>
     <ol>
@@ -311,5 +311,5 @@
 </p>
 <p>
 
-    sudo rm -rf *.zip *.deb
+    cd && sudo rm -rf *.zip *.deb
 </p>
