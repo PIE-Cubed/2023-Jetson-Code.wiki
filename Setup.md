@@ -65,7 +65,7 @@
 </p>
 <p>
 
-    wget -O firefox.deb http://ports.ubuntu.com/pool/main/f/firefox/firefox_109.0+build2-0ubuntu0.20.04.1_arm64.deb
+    wget -O firefox.deb http://ports.ubuntu.com/pool/main/f/firefox/firefox_110.0+build3-0ubuntu0.20.04.1_arm64.deb
 </p>
 <p>
 
@@ -151,76 +151,6 @@
 
 </br>
 
-<h3> Add the Custom Nvidia libraries </h3>
-<p>
-    In the standard Jetson Nano image, Nvidia provides several libraries that accelerate OpenCV by utilizing the Jetson's GPU. Since we are using a custom image, these libraries are not present and need to be installed. With the following commands:
-</p>
-<p>
-    <ol>
-        <li>Download the zip files containing the libraries with the following commands:</li>
-    </ol>
-
-    wget https://github.com/PIE-Cubed/2023-Jetson-Code/raw/testing/Nvidia-Downloads/sources.list.d.zip
-    wget https://github.com/PIE-Cubed/2023-Jetson-Code/raw/testing/Nvidia-Downloads/visionworks-repo.zip
-    wget https://github.com/PIE-Cubed/2023-Jetson-Code/raw/testing/Nvidia-Downloads/visionworks-sfm-repo.zip
-    wget https://github.com/PIE-Cubed/2023-Jetson-Code/raw/testing/Nvidia-Downloads/visionworks-tracking-repo.zip
-    wget https://github.com/PIE-Cubed/2023-Jetson-Code/raw/testing/Nvidia-Downloads/cuda-repo-l4t-10-2-local.zip
-</p>
-<p>
-    <ol start="2">
-        <li>Unzip the repositories and add their public keys to aptitude</li>
-    </ol>
-
-    sudo unzip cuda-repo-l4t-10-2-local.zip -d /var/cuda-repo-l4t-10-2-local && sudo apt-key add /var/cuda-repo-l4t-10-2-local/*.pub
-    sudo unzip visionworks-repo.zip -d /var/visionworks-repo && sudo apt-key add /var/visionworks-repo/GPGKEY
-    sudo unzip visionworks-sfm-repo.zip -d /var/visionworks-sfm-repo && sudo apt-key add /var/visionworks-sfm-repo/GPGKEY
-    sudo unzip visionworks-tracking-repo.zip -d /var/visionworks-tracking-repo && sudo apt-key add /var/visionworks-tracking-repo/GPGKEY
-</p>
-<p>
-    <ol start="3">
-        <li>Unzip the sources list to the apt path</li>
-    </ol>
-
-    sudo unzip -o sources.list.d.zip -d /etc/apt/sources.list.d/
-</p>
-<p>
-    <ol start="4">
-        <li>Run the standard update and upgrade commands to ensure the links are being checked</li>
-    </ol>
-
-    sudo apt update && sudo apt upgrade -y && sudo apt autoremove -y
-</p>
-<p>
-    <ol start="5">
-        <li>Install the most essential of the l4t libraries</li>
-    </ol>
-
-    sudo apt install nvidia-l4t-camera -y
-</p>
-<p>
-    <ol start="6">
-        <li>Move the cache files from previous versions and perform clean installs</li>
-    </ol>
-
-    sudo mv /var/lib/dpkg/info/ /var/lib/dpkg/backup/
-    sudo mkdir /var/lib/dpkg/info/
-    sudo apt update && sudo apt -f install -y
-    sudo mv /var/lib/dpkg/info/* /var/lib/dpkg/backup/
-    sudo rm -rf /var/lib/dpkg/info
-    sudo mv /var/lib/dpkg/backup/ /var/lib/dpkg/info/
-</p>
-<p>
-    <ul>
-        Notes:
-        <ul>
-            <li>If any prompts appear on the screen, enter Y into the terminal</li>
-            <li>Expect the install of nvidia-l4t-camera to fail</li>
-        </ul>
-    </ul>
-</p>
-
-</br>
-
 <h3> Install the Required Packages </h3>
 <p>
     <ol>
@@ -240,11 +170,11 @@
 </p>
 <p>
 
-    pip install transforms3d opencv-contrib-python pupil-apriltags
+    pip install -U transforms3d opencv-contrib-python pupil-apriltags
 </p>
 <p>
 
-    pip install --find-links https://tortall.net/~robotpy/wheels/2023/raspbian/ wpilib robotpy-hal robotpy-halsim-gui robotpy-installer robotpy-wpilib-utilities robotpy-wpimath robotpy-wpinet robotpy-wpiutil robotpy robotpy-cscore pyntcore pynetworktables
+    pip install -U --find-links https://tortall.net/~robotpy/wheels/2023/raspbian/ wpilib robotpy-hal robotpy-halsim-gui robotpy-installer robotpy-wpilib-utilities robotpy-wpimath robotpy-wpinet robotpy-wpiutil robotpy robotpy-cscore pyntcore pynetworktables
 </p>
 <p>
     <ul>
@@ -274,6 +204,7 @@
 <p>
     <ol>
         VSCode should now be available in the apps drawer and the Python extension can be easily installed from the extension menu.
+        While inside VScode, it is strongly recomended to enable the autosave feature, letting it run afterDelay, and the git fetch feature, to true, from the settings menu (bottom left).
     </ol>
 </p>
 
@@ -290,12 +221,8 @@
     git clone https://github.com/PIE-Cubed/2023-Jetson-Code && git clone https://github.com/PIE-Cubed/2023-Jetson-Code 2023-Jetson-Code-Test && git clone https://github.com/PIE-Cubed/2023-Jetson-Code.wiki.git 2023-Jetson-Code-Wiki
 </p>
 <p>
-    <ol>
-        Once cloned, enter VSCode, navigate to the source control tab, click on the three dots in the top right, select the "checkout to..." option, and click on origin/testing to switch the 2023-Jetson-Code-Test folder to contain the development branch of the repository.
-    </ol>
-    <ol>
-        While inside VScode, it is strongly recomended to enable the autosave feature, letting it run afterDelay, and the git fetch feature, to true, from the settings menu (bottom left).
-    </ol>
+
+    cd 2023-Jetson-Code-Test/ && git switch testing
 </p>
 
 </br>
