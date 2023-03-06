@@ -218,7 +218,7 @@
 </p>
 <p>
 
-    git clone https://github.com/PIE-Cubed/2023-Jetson-Code && git clone https://github.com/PIE-Cubed/2023-Jetson-Code 2023-Jetson-Code-Test && git clone https://github.com/PIE-Cubed/2023-Jetson-Code.wiki.git 2023-Jetson-Code-Wiki
+    git clone https://github.com/PIE-Cubed/2023-Jetson-Code && git clone https://github.com/PIE-Cubed/2023-Jetson-Code 2023-Jetson-Code-Test
 </p>
 <p>
 
