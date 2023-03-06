@@ -65,7 +65,7 @@
 </p>
 <p>
 
-    wget -O firefox.deb http://ports.ubuntu.com/pool/main/f/firefox/firefox_110.0+build3-0ubuntu0.20.04.1_arm64.deb
+    wget -O firefox.deb http://ports.ubuntu.com/pool/main/f/firefox/firefox_110.0.1+build2-0ubuntu0.20.04.1_arm64.deb
 </p>
 <p>
 
@@ -158,7 +158,7 @@
         <li>Run the following commands in order:</li>
     </ol>
 
-    sudo apt install python3 python3-dev python3-pip python3-pil python3-smbus git git-lfs cmake ninja-build zip unzip gnome-shell-extension-manager gedit -y
+    sudo apt install python3 python3-dev python3-pip python3-pil python3-smbus git git-lfs cmake ninja-build zip unzip gnome-shell-extension-manager gedit sshserver -y
 </p>
 <p>
 
