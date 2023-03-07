@@ -65,7 +65,7 @@
 </p>
 <p>
 
-    wget -O firefox.deb http://ports.ubuntu.com/pool/main/f/firefox/firefox_110.0.1+build2-0ubuntu0.20.04.1_arm64.deb
+    wget -O firefox.deb "https://launchpad.net/~ubuntu-mozilla-security/+archive/ubuntu/ppa/+build/25629165/+files/firefox_110.0.1+build2-0ubuntu0.18.04.1_arm64.deb"
 </p>
 <p>
 
