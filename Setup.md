@@ -158,7 +158,7 @@
         <li>Run the following commands in order:</li>
     </ol>
 
-    sudo apt install python3 python3-dev python3-pip python3-pil python3-smbus git git-lfs cmake ninja-build zip unzip gnome-shell-extension-manager gedit sshserver -y
+    sudo apt install python3 python3-dev python3-pip python3-pil python3-smbus git git-lfs cmake ninja-build zip unzip gnome-shell-extension-manager gedit openssh-server -y
 </p>
 <p>
 
@@ -177,12 +177,15 @@
     pip install -U --find-links https://tortall.net/~robotpy/wheels/2023/raspbian/ wpilib robotpy-hal robotpy-halsim-gui robotpy-installer robotpy-wpilib-utilities robotpy-wpimath robotpy-wpinet robotpy-wpiutil robotpy robotpy-cscore pyntcore pynetworktables
 </p>
 <p>
+
+    pip install -U frc-apriltags
+</p>
+<p>
     <ul>
         Notes:
         <ul>
             <li>When prompted to chose a display manager, select lightdm</li>
-            <li>The robotpy install can take a <strong>VERY</strong> long time to complete (up to four hours)</li>
-            <li>For convenience, the robotpy install can be done with pip, but it will take even longer to complete</li>
+            <li>For convenience, the robotpy install can be done with pip, but it will take a <strong>VERY</strong> long time to complete (up to four hours)</li>
         </ul>
     </ul>
 </p>
