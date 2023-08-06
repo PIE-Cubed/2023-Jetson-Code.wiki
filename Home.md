@@ -1,4 +1,4 @@
-<h1> Welcome to the wiki for the <a href="https://github.com/PIE-Cubed/2023-Jetson-Code" target="_blank">2023-Jetson-Code</a> repository! </h1>
+<h1> PLEASE USE THE PIE-Cubed/Wiki REPOSITORY FOR THE UP-TO-DATE WIKI! Welcome to the wiki for the <a href="https://github.com/PIE-Cubed/2023-Jetson-Code" target="_blank">2023-Jetson-Code</a> repository! </h1>
 <p>
     This wiki contains in depth information on installing, running, and developing AprilTags code on the Jetson for the future members of the Robo-Lions, FRC team 2199.
 </p>
